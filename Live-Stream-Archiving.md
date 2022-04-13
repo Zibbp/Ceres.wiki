@@ -10,7 +10,6 @@ This system is useful for streamers that use dual audio or have VODs disabled on
 
 **Process**
 
-
 1. Channels marked as "not live" are checked every 5 minutes against Twitch's Helix "Streams" API endpoint.
 2. If a channel is live, it is marked as live in the database and [Streamlink](https://streamlink.github.io/) is executed to begin downloading the live stream. More on why Streamlink is used below.
 3. Two seconds later, the chat begins to download using [chat-downloader](https://github.com/xenova/chat-downloader). The two second delay is for Streamlink to fetch the stream manifest and begin downloading.
@@ -19,7 +18,10 @@ This system is useful for streamers that use dual audio or have VODs disabled on
 6. While the video gets converted, the downloaded chat is also being converted into a format that can be rendered.
 7. The chat rendering gets executed and the rest of the process is identical to a normal VOD archive.
 
+**Notes**
 
+* View count does not update when live archiving.
+* If the streamer abruptly goes offline (internet went out), the video download will retry for 5 times. If it fails to download after 5 attempts it will mark the stream as offline. If the streamer comes back online, the new stream will be archived when the check performs again every 5 minutes.
 
 
 ---
