@@ -1,4 +1,4 @@
-Release v0.0.8 allows the live stream check cronjob to be changed via a Docker environment variable. By default it runs every 5 minutes. If you would like to change how frequent this runs, add an environment variable to the Ceres docker service.
+Release v0.0.9 allows the live stream check cronjob to be changed via a Docker environment variable. By default it runs every 5 minutes. If you would like to change how frequent this runs, add an environment variable to the Ceres docker service.
 
 ```
 LIVE_CRON_SCHEDULE=EVERY_5_MINUTES
